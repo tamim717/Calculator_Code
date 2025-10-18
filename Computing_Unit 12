@@ -1,0 +1,77 @@
+
+***PYTHON CODE***
+
+# Start an infinite loop, keep the calculator running until user chooses 
+while True:
+    # Take input for the first number
+    x = float(input("Enter first number: "))
+    # Take input for the second number
+    y = float(input("Enter second number: "))
+    # Ask the user, choose an operation
+    p = input("Choose operation (+,-,*,/): ")
+    # Perform addition, the user chooses '+'
+    if p == "+":
+        print("Result:", x + y)
+    # Perform subtraction, the user chooses '-‘
+    elif p == "-":
+        print("Result:", x - y)
+    # Perform multiplication, the user chooses '*'
+    elif p == "*":
+        print("Result:", x * y)
+    # Perform division, the user chooses '/'
+    elif p == "/":
+        print("Result:", x / y if y != 0 else "Division by zero error")
+    # The operator is not valid, show an error message
+    else:
+        print("Invalid operator")
+    # Ask user as they want terminate the loop
+    cont = input("Do you want to continue? (y/n): ")
+# The user selects other than ‘y’ it will terminate the loop
+    if cont.lower() != "y":
+        break
+
+
+
+
+
+
+
+***JAVA CODE***
+
+
+import java.util.*;
+
+public class Cal {
+    public static void main(String[] args) {
+// An object is created with a sc
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+// Enter first number
+            System.out.print("Enter first number: ");
+            double x = sc.nextDouble();
+// Enter second number
+            System.out.print("Enter second number: ");
+            double y = sc.nextDouble();
+// Prints operations by selecting user input
+            System.out.print("Select your operation (+,-,*,/): ");
+            String p = sc.next();
+
+            switch (p) {
+// Addition 
+                case "+": System.out.println("Result: " + (x+y)); break;
+// Subtraction
+                case "-": System.out.println("Result: " + (x-y)); break;
+// Multiplication
+                case "*": System.out.println("Result: " + (x*y)); break;
+// Division
+                case "/": System.out.println(y!=0 ? "Result: " + (x/y) : "Error: Division by zero"); break;
+// If not a valid operation, then invalid 
+                default: System.out.println("Invalid operator");
+            }
+// If the user wants to continue 
+            System.out.print("Do you want to continue? (y/n): ");
+            if (!sc.next().equalsIgnoreCase("y")) break;
+        }
+    }
+} 
